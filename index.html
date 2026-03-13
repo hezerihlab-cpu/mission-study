@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>MISSION STUDY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- スプラッシュ画面 -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-content">
+      <div class="splash-icon">&#9733;</div>
+      <h1 class="splash-title">MISSION STUDY</h1>
+      <p class="splash-subtitle">&#12316; <ruby>学<rt>まな</rt></ruby>びの<ruby>戦場<rt>せんじょう</rt></ruby>へ &#12316;</p>
+      <div class="splash-loading">LOADING...</div>
+      <button class="btn btn-large btn-accent splash-start-btn hidden" id="splash-start-btn">スタート！</button>
+    </div>
+  </div>
+
+  <!-- ホーム画面（基地司令室） -->
+  <div id="screen-home" class="screen">
+    <div class="status-bar">
+      <span class="status-rank" id="home-rank"><ruby>二等兵<rt>にとうへい</rt></ruby></span>
+      <span class="status-resources" id="home-resources"><ruby>資源<rt>しげん</rt></ruby>: 0 pts</span>
+    </div>
+
+    <div class="base-view">
+      <div class="base-visual" id="base-visual">
+        <div class="base-label"><ruby>基地<rt>きち</rt></ruby> <ruby>司令室<rt>しれいしつ</rt></ruby></div>
+      </div>
+      <div class="streak-display">
+        <ruby>連続<rt>れんぞく</rt></ruby><ruby>出撃<rt>しゅつげき</rt></ruby>: <span id="home-streak">0</span><ruby>日<rt>にち</rt></ruby>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-screen="mission">
+        <span class="nav-icon">&#9992;</span>
+        <span class="nav-label"><ruby>出撃<rt>しゅつげき</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="gacha">
+        <span class="nav-icon">&#9881;</span>
+        <span class="nav-label"><ruby>開発<rt>かいはつ</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="battle">
+        <span class="nav-icon">&#9876;</span>
+        <span class="nav-label"><ruby>模擬戦<rt>もぎせん</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="history">
+        <span class="nav-icon">&#9776;</span>
+        <span class="nav-label"><ruby>戦歴<rt>せんれき</rt></ruby></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ログインボーナス（ポップアップ） -->
+  <div id="login-bonus-overlay" class="overlay hidden">
+    <div class="popup">
+      <h2 class="popup-title"><ruby>今日<rt>きょう</rt></ruby>の<ruby>補給<rt>ほきゅう</rt></ruby><ruby>物資<rt>ぶっし</rt></ruby></h2>
+      <div class="bonus-days" id="bonus-days"></div>
+      <button class="btn btn-primary" id="claim-bonus-btn"><ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>る！</button>
+    </div>
+  </div>
+
+  <!-- 出撃画面 -->
+  <div id="screen-mission" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" data-screen="home">&#9664; <ruby>基地<rt>きち</rt></ruby>にもどる</button>
+    </div>
+
+    <!-- 出撃前 -->
+    <div id="mission-standby" class="mission-phase">
+      <h2 class="section-title"><ruby>今日<rt>きょう</rt></ruby>の<ruby>任務<rt>にんむ</rt></ruby></h2>
+
+      <div class="form-group">
+        <label>やる<ruby>教科<rt>きょうか</rt></ruby>をえらぼう</label>
+        <div class="subject-checkboxes" id="subject-checkboxes">
+          <label class="subject-chip">
+            <input type="checkbox" value="算数">
+            <span><ruby>算数<rt>さんすう</rt></ruby></span>
+          </label>
+          <label class="subject-chip">
+            <input type="checkbox" value="国語">
+            <span><ruby>国語<rt>こくご</rt></ruby></span>
+          </label>
+          <label class="subject-chip">
+            <input type="checkbox" value="理科">
+            <span><ruby>理科<rt>りか</rt></ruby></span>
+          </label>
+          <label class="subject-chip">
+            <input type="checkbox" value="英語">
+            <span><ruby>英語<rt>えいご</rt></ruby></span>
+          </label>
+          <label class="subject-chip">
+            <input type="checkbox" value="その他">
+            <span>その<ruby>他<rt>た</rt></ruby></span>
+          </label>
+        </div>
+        <p class="form-hint" id="subject-hint"></p>
+      </div>
+
+      <div class="challenge-section">
+        <label class="challenge-toggle">
+          <input type="checkbox" id="challenge-check">
+          <span class="challenge-banner">
+            <span class="challenge-icon">&#9889;</span>
+            <span class="challenge-text"><ruby>今日<rt>きょう</rt></ruby>はいつもよりがんばる！</span>
+            <span class="challenge-pts">+30 pts</span>
+          </span>
+        </label>
+      </div>
+      <button class="btn btn-large btn-primary" id="start-mission-btn" disabled><ruby>出撃<rt>しゅつげき</rt></ruby>する！</button>
+    </div>
+
+    <!-- 出撃中 -->
+    <div id="mission-active" class="mission-phase hidden">
+      <div class="mission-status"><ruby>任務<rt>にんむ</rt></ruby><ruby>遂行<rt>すいこう</rt></ruby><ruby>中<rt>ちゅう</rt></ruby>...</div>
+      <div class="timer-display" id="mission-timer">00:00</div>
+      <button class="btn btn-large btn-accent" id="end-mission-btn"><ruby>帰還<rt>きかん</rt></ruby>する！</button>
+      <p class="timer-hint"><ruby>終<rt>お</rt></ruby>わったら<ruby>帰還<rt>きかん</rt></ruby>ボタンをおそう</p>
+    </div>
+
+    <!-- 帰還（リザルト） -->
+    <div id="mission-result" class="mission-phase hidden">
+      <h2 class="section-title"><ruby>任務<rt>にんむ</rt></ruby><ruby>完了<rt>かんりょう</rt></ruby>！</h2>
+      <div class="result-message" id="result-message"><ruby>今日<rt>きょう</rt></ruby>もやったね！</div>
+      <div class="result-box">
+        <div class="result-row">
+          <span><ruby>作戦<rt>さくせん</rt></ruby><ruby>時間<rt>じかん</rt></ruby>:</span>
+          <span id="result-time">0<ruby>分<rt>ふん</rt></ruby>0<ruby>秒<rt>びょう</rt></ruby></span>
+        </div>
+        <div class="result-row">
+          <span><ruby>出撃<rt>しゅつげき</rt></ruby><ruby>報酬<rt>ほうしゅう</rt></ruby>:</span>
+          <span id="result-base">+0 pts</span>
+        </div>
+        <div class="result-row bonus hidden" id="result-challenge-row">
+          <span>&#9889; がんばりボーナス:</span>
+          <span id="result-challenge">+30 pts</span>
+        </div>
+        <div class="result-row total">
+          <span><ruby>合計<rt>ごうけい</rt></ruby>:</span>
+          <span id="result-total">+0 pts</span>
+        </div>
+      </div>
+      <div class="result-streak" id="result-streak"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="result-to-gacha"><ruby>開発<rt>かいはつ</rt></ruby>する（ガチャ）</button>
+        <button class="btn btn-secondary" id="result-to-home"><ruby>基地<rt>きち</rt></ruby>にもどる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工廠画面（ガチャ） -->
+  <div id="screen-gacha" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" data-screen="home">&#9664; <ruby>基地<rt>きち</rt></ruby></button>
+      <span class="header-resources" id="gacha-resources"><ruby>資源<rt>しげん</rt></ruby>: 0 pts</span>
+    </div>
+    <h2 class="section-title"><ruby>開発<rt>かいはつ</rt></ruby>ラボ</h2>
+
+    <div class="gacha-result-area" id="gacha-result-area">
+      <div class="gacha-placeholder"><ruby>兵器<rt>へいき</rt></ruby>を<ruby>開発<rt>かいはつ</rt></ruby>しよう！</div>
+    </div>
+
+    <div class="gacha-buttons">
+      <button class="btn btn-primary" id="gacha-single-btn">
+        1<ruby>回<rt>かい</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby><br><small>100 pts</small>
+      </button>
+      <button class="btn btn-accent" id="gacha-triple-btn">
+        3<ruby>回<rt>かい</rt></ruby><ruby>開発<rt>かいはつ</rt></ruby><br><small>270 pts</small>
+      </button>
+    </div>
+
+    <div class="gacha-history">
+      <h3><ruby>最近<rt>さいきん</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby><ruby>結果<rt>けっか</rt></ruby></h3>
+      <div id="gacha-history-list"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-screen="mission">
+        <span class="nav-icon">&#9992;</span>
+        <span class="nav-label"><ruby>出撃<rt>しゅつげき</rt></ruby></span>
+      </button>
+      <button class="nav-btn active" data-screen="gacha">
+        <span class="nav-icon">&#9881;</span>
+        <span class="nav-label"><ruby>開発<rt>かいはつ</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="battle">
+        <span class="nav-icon">&#9876;</span>
+        <span class="nav-label"><ruby>模擬戦<rt>もぎせん</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="history">
+        <span class="nav-icon">&#9776;</span>
+        <span class="nav-label"><ruby>戦歴<rt>せんれき</rt></ruby></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 模擬戦画面（Phase 2） -->
+  <div id="screen-battle" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" data-screen="home">&#9664; <ruby>基地<rt>きち</rt></ruby>にもどる</button>
+    </div>
+    <div class="coming-soon">
+      <h2><ruby>模擬戦<rt>もぎせん</rt></ruby></h2>
+      <p><ruby>準備中<rt>じゅんびちゅう</rt></ruby>...</p>
+      <p class="coming-soon-sub"><ruby>出撃<rt>しゅつげき</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねて<ruby>備<rt>そな</rt></ruby>えよ！</p>
+    </div>
+  </div>
+
+  <!-- 戦歴画面 -->
+  <div id="screen-history" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" data-screen="home">&#9664; <ruby>基地<rt>きち</rt></ruby></button>
+    </div>
+
+    <div class="history-profile">
+      <h2>パイロットプロフィール</h2>
+      <div class="profile-stats">
+        <div class="stat-item">
+          <span class="stat-label"><ruby>階級<rt>かいきゅう</rt></ruby></span>
+          <span class="stat-value" id="history-rank"><ruby>二等兵<rt>にとうへい</rt></ruby></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label"><ruby>出撃<rt>しゅつげき</rt></ruby><ruby>回数<rt>かいすう</rt></ruby></span>
+          <span class="stat-value" id="history-missions">0<ruby>回<rt>かい</rt></ruby></span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label"><ruby>作戦<rt>さくせん</rt></ruby><ruby>時間<rt>じかん</rt></ruby></span>
+          <span class="stat-value" id="history-time">0<ruby>時間<rt>じかん</rt></ruby></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="history-calendar">
+      <h3><ruby>今月<rt>こんげつ</rt></ruby>の<ruby>出撃<rt>しゅつげき</rt></ruby><ruby>記録<rt>きろく</rt></ruby></h3>
+      <div class="calendar-header">
+        <button class="cal-nav" id="cal-prev">&#9664;</button>
+        <span id="cal-month">2026ねん3がつ</span>
+        <button class="cal-nav" id="cal-next">&#9654;</button>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+
+    <div class="history-collection">
+      <h3><ruby>格納庫<rt>かくのうこ</rt></ruby> <span id="collection-count">0/0</span></h3>
+      <div class="collection-grid" id="collection-grid"></div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-screen="mission">
+        <span class="nav-icon">&#9992;</span>
+        <span class="nav-label"><ruby>出撃<rt>しゅつげき</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="gacha">
+        <span class="nav-icon">&#9881;</span>
+        <span class="nav-label"><ruby>開発<rt>かいはつ</rt></ruby></span>
+      </button>
+      <button class="nav-btn" data-screen="battle">
+        <span class="nav-icon">&#9876;</span>
+        <span class="nav-label"><ruby>模擬戦<rt>もぎせん</rt></ruby></span>
+      </button>
+      <button class="nav-btn active" data-screen="history">
+        <span class="nav-icon">&#9776;</span>
+        <span class="nav-label"><ruby>戦歴<rt>せんれき</rt></ruby></span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/login-bonus.js"></script>
+  <script src="js/mission.js"></script>
+  <script src="js/gacha.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

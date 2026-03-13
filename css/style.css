@@ -1,0 +1,1045 @@
+/* ========================================
+   MISSION STUDY - Global Styles
+   ======================================== */
+
+:root {
+  --bg-dark: #0a1628;
+  --bg-panel: #121e33;
+  --bg-card: #1a2a44;
+  --military-green: #4a7c59;
+  --military-green-light: #5a9c6a;
+  --accent: #ff8c42;
+  --accent-hover: #ff7a28;
+  --text-main: #e0e0e0;
+  --text-sub: #8899aa;
+  --gold: #ffd700;
+  --silver: #c0c0c0;
+  --bronze: #cd7f32;
+  --star5: #ff4444;
+  --star4: #ffd700;
+  --star3: #c0c0c0;
+  --star2: #cd7f32;
+  --star1: #888888;
+  --danger: #ff4444;
+  --success: #44cc66;
+  --radius: 12px;
+  --nav-height: 72px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ルビ */
+ruby {
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.55em;
+  color: var(--text-sub);
+}
+
+/* ========================================
+   Screen Management
+   ======================================== */
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding-bottom: calc(var(--nav-height) + 20px);
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========================================
+   Splash Screen
+   ======================================== */
+
+#screen-splash {
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at center, #1a2a44 0%, #0a1628 70%);
+}
+
+.splash-content {
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.splash-icon {
+  font-size: 72px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.splash-title {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--text-main);
+  text-shadow: 0 0 20px rgba(255, 140, 66, 0.5);
+}
+
+.splash-subtitle {
+  font-size: 16px;
+  color: var(--text-sub);
+  margin-top: 12px;
+  letter-spacing: 4px;
+}
+
+.splash-loading {
+  margin-top: 48px;
+  font-size: 14px;
+  color: var(--text-sub);
+  letter-spacing: 3px;
+  animation: blink 1s ease-in-out infinite;
+}
+
+.splash-start-btn {
+  margin-top: 32px;
+}
+
+.splash-start-btn.hidden {
+  display: none;
+}
+
+/* ========================================
+   Status Bar
+   ======================================== */
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.status-rank {
+  color: var(--gold);
+}
+
+.status-resources {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+/* ========================================
+   Base View (Home)
+   ======================================== */
+
+.base-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+}
+
+.base-visual {
+  width: 100%;
+  max-width: 360px;
+  height: 200px;
+  background: linear-gradient(135deg, #1a2a44, #0f1d30);
+  border: 2px solid var(--military-green);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.base-visual::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(74, 124, 89, 0.1) 20px, rgba(74, 124, 89, 0.1) 21px),
+    repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(74, 124, 89, 0.1) 20px, rgba(74, 124, 89, 0.1) 21px);
+}
+
+.base-label {
+  font-size: 22px;
+  color: var(--military-green-light);
+  z-index: 1;
+  letter-spacing: 2px;
+}
+
+.streak-display {
+  font-size: 20px;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.streak-display span {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 28px;
+}
+
+/* ========================================
+   Bottom Navigation
+   ======================================== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: var(--bg-panel);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-sub);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 18px;
+  transition: color 0.2s;
+  min-width: 64px;
+}
+
+.nav-btn .nav-icon {
+  font-size: 32px;
+}
+
+.nav-btn .nav-label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nav-btn.active,
+.nav-btn:hover {
+  color: var(--accent);
+}
+
+/* ========================================
+   Screen Header
+   ======================================== */
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--text-sub);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+}
+
+.back-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.header-resources {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+  border: none;
+  border-radius: var(--radius);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 16px 36px;
+  transition: all 0.2s;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: var(--military-green);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--military-green-light);
+}
+
+.btn-primary:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:hover {
+  background: #243554;
+}
+
+.btn-large {
+  display: block;
+  width: 85%;
+  max-width: 320px;
+  margin: 28px auto;
+  padding: 22px;
+  font-size: 22px;
+  border-radius: 16px;
+}
+
+/* ========================================
+   Overlay / Popup
+   ======================================== */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.popup {
+  background: var(--bg-panel);
+  border: 1px solid var(--military-green);
+  border-radius: 16px;
+  padding: 36px 28px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.popup-title {
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 28px;
+  letter-spacing: 2px;
+}
+
+.popup .btn {
+  font-size: 20px;
+  padding: 16px 40px;
+}
+
+/* ========================================
+   Login Bonus
+   ======================================== */
+
+.bonus-days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.bonus-day {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 12px 6px;
+  font-size: 14px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.bonus-day .day-label {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.bonus-day .day-reward {
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+.bonus-day.claimed {
+  border-color: var(--military-green);
+  opacity: 0.6;
+}
+
+.bonus-day.claimed .day-label::after {
+  content: ' ✓';
+  color: var(--success);
+}
+
+.bonus-day.today {
+  border-color: var(--gold);
+  background: rgba(255, 215, 0, 0.1);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.bonus-day.future {
+  opacity: 0.4;
+}
+
+/* ========================================
+   Mission Screen
+   ======================================== */
+
+.mission-phase {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+}
+
+.mission-phase.hidden {
+  display: none;
+}
+
+.section-title {
+  font-size: 26px;
+  color: var(--text-main);
+  margin-bottom: 32px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.form-group {
+  width: 90%;
+  max-width: 340px;
+  margin-bottom: 8px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 16px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+}
+
+/* チャレンジセクション */
+.challenge-section {
+  width: 90%;
+  max-width: 340px;
+  margin-top: 16px;
+}
+
+.challenge-toggle {
+  display: block;
+  cursor: pointer;
+}
+
+.challenge-toggle input[type="checkbox"] {
+  display: none;
+}
+
+.challenge-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 2px dashed rgba(255, 140, 66, 0.3);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  transition: all 0.2s;
+}
+
+.challenge-toggle input:checked + .challenge-banner {
+  background: linear-gradient(135deg, rgba(255, 140, 66, 0.15), rgba(255, 215, 0, 0.1));
+  border: 2px solid var(--accent);
+}
+
+.challenge-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.challenge-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  flex: 1;
+}
+
+.challenge-pts {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.form-hint {
+  font-size: 14px;
+  color: var(--accent);
+  text-align: center;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+/* 科目チェックボックス（チップ式） */
+.subject-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.subject-chip {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.subject-chip input[type="checkbox"] {
+  display: none;
+}
+
+.subject-chip span {
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  color: var(--text-sub);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.subject-chip input[type="checkbox"]:checked + span {
+  background: var(--military-green);
+  color: white;
+  border-color: var(--military-green-light);
+}
+
+.mission-status {
+  font-size: 18px;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  animation: blink 2s ease-in-out infinite;
+}
+
+.timer-display {
+  font-family: 'Courier New', monospace;
+  font-size: 80px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-shadow: 0 0 20px rgba(255, 140, 66, 0.3);
+  margin-bottom: 16px;
+}
+
+.timer-hint {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+/* ========================================
+   Result
+   ======================================== */
+
+.result-message {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.result-streak {
+  font-size: 16px;
+  color: var(--military-green-light);
+  text-align: center;
+  margin-bottom: 20px;
+  min-height: 24px;
+}
+
+.result-box {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28px;
+  width: 85%;
+  max-width: 320px;
+  margin-bottom: 28px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 18px;
+}
+
+.result-row.bonus {
+  color: var(--military-green-light);
+}
+
+.result-row.bonus-detail {
+  justify-content: flex-end;
+  padding: 0 0 4px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.result-row.total {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 8px;
+  padding-top: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 85%;
+  max-width: 320px;
+}
+
+.result-actions .btn {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
+}
+
+/* ========================================
+   Gacha Screen
+   ======================================== */
+
+.gacha-result-area {
+  width: 90%;
+  max-width: 380px;
+  min-height: 200px;
+  margin: 20px auto;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gacha-placeholder {
+  color: var(--text-sub);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.gacha-result-display {
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.gacha-weapon-name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.gacha-weapon-type {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+.gacha-weapon-stars {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.gacha-weapon-icon {
+  font-size: 56px;
+  margin-bottom: 12px;
+}
+
+.gacha-new-badge {
+  display: inline-block;
+  background: var(--danger);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.gacha-multi-results {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.gacha-multi-item {
+  text-align: center;
+  flex: 1;
+}
+
+.gacha-multi-item .gacha-weapon-icon {
+  font-size: 40px;
+}
+
+.gacha-multi-item .gacha-weapon-name {
+  font-size: 14px;
+}
+
+.gacha-multi-item .gacha-weapon-stars {
+  font-size: 18px;
+}
+
+.gacha-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 20px 0;
+  padding: 0 16px;
+}
+
+.gacha-buttons .btn {
+  padding: 18px 28px;
+  font-size: 16px;
+  line-height: 1.5;
+  flex: 1;
+  max-width: 170px;
+}
+
+.gacha-history {
+  padding: 20px;
+}
+
+.gacha-history h3 {
+  font-size: 16px;
+  color: var(--text-sub);
+  margin-bottom: 12px;
+}
+
+.gacha-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+/* ========================================
+   History Screen
+   ======================================== */
+
+.history-profile {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.history-profile h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.stat-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  flex: 1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Calendar */
+.history-calendar {
+  padding: 20px;
+}
+
+.history-calendar h3 {
+  font-size: 16px;
+  color: var(--text-sub);
+  margin-bottom: 14px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.cal-nav {
+  background: none;
+  border: none;
+  color: var(--text-sub);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 8px 16px;
+}
+
+.cal-nav:hover {
+  color: var(--text-main);
+}
+
+#cal-month {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-day-header {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-sub);
+  padding: 6px;
+}
+
+.cal-day {
+  text-align: center;
+  padding: 10px 4px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--text-sub);
+}
+
+.cal-day.has-mission {
+  background: var(--military-green);
+  color: white;
+  font-weight: 600;
+}
+
+.cal-day.has-challenge {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+.cal-day.today {
+  border: 2px solid var(--accent);
+}
+
+.cal-day.empty {
+  visibility: hidden;
+}
+
+/* Collection */
+.history-collection {
+  padding: 20px;
+}
+
+.history-collection h3 {
+  font-size: 16px;
+  color: var(--text-sub);
+  margin-bottom: 14px;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.collection-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px 8px;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+.collection-item.rarity-5 { border-color: var(--star5); }
+.collection-item.rarity-4 { border-color: var(--star4); }
+.collection-item.rarity-3 { border-color: var(--star3); }
+
+.collection-item .weapon-icon {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.collection-item .weapon-name {
+  font-size: 13px;
+  color: var(--text-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collection-item .weapon-stars {
+  font-size: 13px;
+}
+
+/* ========================================
+   Coming Soon
+   ======================================== */
+
+.coming-soon {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.coming-soon h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: var(--text-sub);
+}
+
+.coming-soon p {
+  color: var(--text-sub);
+  font-size: 18px;
+}
+
+.coming-soon-sub {
+  margin-top: 12px;
+  color: var(--military-green) !important;
+  letter-spacing: 2px;
+}
+
+/* ========================================
+   Star Colors
+   ======================================== */
+
+.stars-5 { color: var(--star5); }
+.stars-4 { color: var(--star4); }
+.stars-3 { color: var(--star3); }
+.stars-2 { color: var(--star2); }
+.stars-1 { color: var(--star1); }
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (min-width: 480px) {
+  .screen {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .bottom-nav {
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
